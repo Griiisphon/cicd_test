@@ -6,8 +6,8 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
-      environement:
-        description: Choose environement
+      environment:
+        description: Choose environment
         required: true
         default: "prod"
         type: choice
@@ -41,8 +41,6 @@ jobs:
 
     runs-on: ${{ matrix.os }}
 
-    environment: preprod
-
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -55,7 +53,6 @@ jobs:
       - run: npm ci
       - run: npm run test
       - run: |
-          echo "Environement : ${{ vars.ENV }}"
           echo "## Build" >> $GITHUB_STEP_SUMMARY
           echo "Status : ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
           echo "Commit : ${{ github.sha }}"  >> $GITHUB_STEP_SUMMARY
@@ -64,13 +61,14 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
+
     steps:
       - uses: actions/download-artifact@v7
         with:
           name: application
           path: dist/
       - run: |
-          echo "Environement : ${{ vars.ENV }}"
+          echo "Environment : ${{ vars.ENV }}"
           echo "## Build" >> $GITHUB_STEP_SUMMARY
           echo "API_URL : ${{ vars.API_URL }}" >> $GITHUB_STEP_SUMMARY
           echo "Status : ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
