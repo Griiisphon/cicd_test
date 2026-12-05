@@ -50,7 +50,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - uses: actions/download-artifact@v7
         with:
-          name: build
+          name: application
           path: dist/
       - run: npm ci
       - run: npm run test
@@ -67,6 +67,7 @@ jobs:
     steps:
       - run: |
           echo "Environement : ${{ vars.ENV }}"
+          echo "API_URL : ${{ vars.API_URL }}"
           echo "## Build" >> $GITHUB_STEP_SUMMARY
           echo "Status : ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
           echo "Commit : ${{ github.sha }}"  >> $GITHUB_STEP_SUMMARY
