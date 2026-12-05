@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 0",
-    "build": "mkdir -p dist"
+    "build": "mkdir -p dist && touch dist/temp.html",
+    "test": "node test.js"
   },
   "repository": {
     "type": "git",
